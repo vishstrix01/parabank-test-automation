@@ -5,6 +5,7 @@ import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class AccountsOverviewPage extends BasePage {
@@ -37,6 +38,15 @@ public class AccountsOverviewPage extends BasePage {
                     .toList();
             return numbers.isEmpty() ? null : numbers;
         });
+    }
+
+    // Reads the Balance column for one account, e.g. "$515.50" becomes 515.50.
+    // BigDecimal is used because doubles can't store money exactly.
+    public BigDecimal getBalance(String accountId) {
+        By balanceCell = By.xpath(
+                "//table[@id='accountTable']//tr[td/a[text()='" + accountId + "']]/td[2]");
+        String text = getText(balanceCell);
+        return new BigDecimal(text.replace("$", "").replace(",", "").trim());
     }
 
     public void logOut() {
