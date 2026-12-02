@@ -1,0 +1,8 @@
+target/
+.idea/
+.vscode/
+*.class
+.DS_Store
+test-output/
+logs/
+screenshots/
